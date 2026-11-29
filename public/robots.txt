@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://concrete.media/sitemap-index.xml

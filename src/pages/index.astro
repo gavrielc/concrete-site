@@ -41,7 +41,7 @@ const scrollSeconds = scrollItems.length * SECONDS_PER_CARD;
 				<path d="M576.109 121C552.261 121 538.024 107.031 538.024 83.6342V11.7993H563.862V30.5933H594.667V52.5465H563.862V82.9176C563.862 92.2338 569.294 97.8054 578.401 97.8054C583.682 97.8054 590.103 96.0996 594.021 93.6469L594.667 93.2432V116.579L594.475 116.7C589.528 119.87 581.491 120.99 576.119 120.99L576.109 121Z" fill="white"/>
 				<path d="M664.203 90.3162C659.892 95.908 655.247 98.6231 648.059 98.6231C637.184 98.6231 628.713 91.911 627.28 81.8478H693.777C694.261 79.4456 694.413 77.3764 694.413 74.8127C694.413 47.3283 674.108 26.3945 647.574 26.3945C621.04 26.3945 601.058 48.4487 601.058 74.0153C601.058 99.582 622.484 121 648.059 121C663.436 121 677.077 113.329 686.154 99.8545L664.203 90.3162ZM647.574 48.7616C657.802 48.7616 665.799 54.8378 667.878 63.9421H627.593C629.673 54.5148 637.982 48.7616 647.574 48.7616Z" fill="white"/>
 			</svg>
-			<h2 set:html={home.heroHtml}/>
+			<h1 class="hero-tagline" set:html={home.heroHtml}/>
 		</div>
 		<section class="section" id="clients">
 			<div class='clients-content-wrapper'>
@@ -159,10 +159,22 @@ const scrollSeconds = scrollItems.length * SECONDS_PER_CARD;
 		max-width: 1215px;
 	}
 
-	.hero h2 {
+	/* The tagline is the page's main heading (h1) for Google; it keeps the look it had as an h2. */
+	.hero h1 {
+		font-family: 'Outfit';
+		font-weight: 600;
+		font-size: 64px;
+		line-height: 1.15em;
+		color: white;
 		text-align: center;
 		margin: 32px  auto 74px;
 		letter-spacing: -0.01em;
+	}
+
+	@media screen and (max-width: 1400px) {
+		.hero h1 {
+			font-size: 48px;
+		}
 	}
 
 	#clients {
@@ -402,7 +414,8 @@ const scrollSeconds = scrollItems.length * SECONDS_PER_CARD;
 			width: 100%;
 		}
 
-		.hero h2 {
+		.hero h1 {
+			font-size: 24px;
 			margin: 24px 0;
 		}
 

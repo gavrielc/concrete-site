@@ -17,7 +17,14 @@ export default defineConfig({
     strictPort: true,
   },
   site: 'https://concrete.media/',
-  integrations: [sitemap(), preact()],
+  // The sitemap lists only real pages: no unused blog template pages, and no Coverage tab pages
+  // (they point Google to /results/ as the main page).
+  integrations: [
+    sitemap({
+      filter: (page) => !/\/blog\//.test(page) && !/\/results\/.+/.test(page),
+    }),
+    preact(),
+  ],
   scopedStyleStrategy: "where",
   vite: {
     plugins: [cmsContent()],

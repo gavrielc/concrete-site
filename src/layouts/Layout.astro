@@ -12,7 +12,45 @@ export interface Props {
 	noIndex?: boolean;
 }
 
-const { title, subTitle, description = subTitle, canonicalUrl } = Astro.props;
+import home from 'virtual:cms/homepage';
+import pages from 'virtual:cms/pages';
+
+const { title, subTitle, description = subTitle } = Astro.props;
+// Every page tells Google its main address. Pages can override it (the Coverage tabs point to /results/).
+const pagePath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const canonicalUrl = Astro.props.canonicalUrl || new URL(pagePath, Astro.site).href;
+
+// Company details for Google and AI assistants (schema.org). Texts, email and offices come from Sanity.
+const contact = pages.contact || {};
+const structuredData = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		{
+			'@type': 'Organization',
+			'@id': 'https://concrete.media/#organization',
+			name: 'Concrete Media',
+			url: 'https://concrete.media/',
+			logo: 'https://concrete.media/concrete-media-logo.svg',
+			image: 'https://concrete.media/social1.png',
+			description: home.seoDescription,
+			...(contact.email && { email: contact.email }),
+			knowsAbout: ['Public relations', 'Tech PR', 'Media relations', 'Startup PR', 'B2B tech communications'],
+			sameAs: ['https://www.linkedin.com/company/concrete-media/', 'https://www.facebook.com/Concrete.mediaPR'],
+			...((contact.offices || []).length && {
+				address: contact.offices
+					.filter((o) => o.address)
+					.map((o) => ({ '@type': 'PostalAddress', name: o.name, streetAddress: o.address })),
+			}),
+		},
+		{
+			'@type': 'WebSite',
+			'@id': 'https://concrete.media/#website',
+			name: 'Concrete Media',
+			url: 'https://concrete.media/',
+			publisher: { '@id': 'https://concrete.media/#organization' },
+		},
+	],
+};
 // Netlify sets CONTEXT at build time. Staging and other non-production builds are hidden from search engines.
 const isNetlifyNonProduction = Boolean(process.env.CONTEXT) && process.env.CONTEXT !== 'production';
 const noIndex = Astro.props.noIndex || isNetlifyNonProduction;
@@ -24,7 +62,12 @@ const noIndex = Astro.props.noIndex || isNetlifyNonProduction;
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		{canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+		<link rel="canonical" href={canonicalUrl} />
+		<link rel="sitemap" href="/sitemap-index.xml" />
+		<meta property="og:url" content={canonicalUrl}>
+		<meta property="og:type" content="website">
+		<meta name="twitter:card" content="summary_large_image">
+		<script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description}>
 		<meta property="og:description" content={description}>
